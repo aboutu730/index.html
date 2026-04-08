@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DE GUZMAN, MARC REILY M. - Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('guts-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            max-width: 50rem;
+        }
+        header {
+            border-bottom: 4px double #fff;
+            padding-bottom: 1.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0 0 0.5rem 0;
+            letter-spacing: 0.1em;
+        }
+        header p {
+            font-size: 1.1rem;
+            margin: 0;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+        }
+        button {
+            background: none;
+            border: 2px solid #fff;
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #fff;
+        }
+        button:hover {
+            background: #000;
+            color: #fff;
+        }
+        button.active {
+            background: #000;
+            color: #fff;
+        }
+        .content-panel {
+            display: none;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        .content-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .content-panel p {
+            font-size: 1.1rem;
+            margin: 0 0 1rem 0;
+        }
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 3rem;
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            position: static;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DE GUZMAN, MARC REILY M.</h1>
+        <p>BSIT 1 SOUTH 6</p>
+    </header>
+    <main>
+        <div class="buttons">
+            <button data-target="#about-desc" class="active">About Me</button>
+            <button data-target="#skills-desc">Skills</button>
+            <button data-target="#interest-desc">Interest</button>
+            <button data-target="#goals-desc">Goals</button>
+            <button data-target="#contact-desc">Contact Detail</button>
+        </div>
+        <div id="about-desc" class="content-panel active">
+            <p>Holaaaa!! I'm Reily, a goodboy, chill laid back broke college student and a certified yearner who loves to sleep a lot, a sleepaholic. Also I'm really into technology, especially computers and the cool stuff that catches my attention and curiosity. I also have a big interest in cars, not just any cars, the cool, stylish, headturning ones. On top of that, I love listening to music a lot, and one of my favorite song is "About You" by The 1975. So yeah, that's who I am :)</p>
+        </div>
+        <div id="skills-desc" class="content-panel">
+            <p>I can do some basic coding in Python and Java, and I can handle simple programs or tech tasks pretty well. I also know how to troubleshoot computers, checking what's wrong, fixing common issues, and getting things running smooth like butter again. I'm also adaptable and flexible, so I can adjust to new tools, tasks, or situations quickly when needed, especially when it comes to learning new tech or solving problems on the spot. ;)</p>
+        </div>
+        <div id="interest-desc" class="content-panel">
+            <p>My Interests revolve around playing games, both on the computer and on mobile devices, because it's fun and amusing, it also challenges my problem-solving skills and creativity. and like I said, I also love listening to music, which helps me relax, stay focused, and yearn for her (combo). 🫣😔</p>
+        </div>
+        <div id="goals-desc" class="content-panel">
+            <p>Looking ahead, my professional focus is to pursue a career in the tech industry. I am particularly interested in becoming an IT engineer or a game developer. As an IT engineer, I hope to solve technical problems, manage systems, and contribute to innovations in technology. On the other hand, as a game developer, I want to combine my love for gaming with my technical skills to create interactive and entertaining experiences for others.😤😮‍💨</p>
+        </div>
+        <div id="contact-desc" class="content-panel">
+            <p>Email : marcreilydeguzman@gmail.com<br>
+            Facebook: Marc Reily De Guzman<br>
+            Phone Number : +63 922 789 7921</p>
+        </div>
+    </main>
+    <footer>
+        <p>© 2026 DE GUZMAN, MARC REILY M.. All rights reserved.</p>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const buttons = document.querySelectorAll('.buttons button');
+                const panels = document.querySelectorAll('.content-panel');
+
+                buttons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const targetId = this.getAttribute('data-target');
+                        const targetPanel = document.querySelector(targetId);
+
+                        // Remove active from all
+                        buttons.forEach(b => b.classList.remove('active'));
+                        panels.forEach(p => p.classList.remove('active'));
+
+                        // Add active to clicked
+                        this.classList.add('active');
+                        targetPanel.classList.add('active');
+                    });
+                });
+            });
+        </script>
+    </footer>
+</body>
+</html>
